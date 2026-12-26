@@ -17,6 +17,7 @@ import {
   truthProp,
   Interceptor,
   getSizeStyle,
+  makeIconProp,
   makeArrayProp,
   makeStringProp,
   makeNumericProp,
@@ -37,7 +38,9 @@ import { useCustomFieldValue } from '@vant/use';
 import { useExpose } from '../composables/use-expose';
 
 // Components
+import { IconPhotograph } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { showImagePreview, type ImagePreviewOptions } from '../image-preview';
 import UploaderPreviewItem from './UploaderPreviewItem';
 
@@ -63,7 +66,7 @@ export const uploaderProps = {
   maxCount: makeNumericProp(Infinity),
   imageFit: makeStringProp<ImageFit>('cover'),
   resultType: makeStringProp<UploaderResultType>('dataUrl'),
-  uploadIcon: makeStringProp('photograph'),
+  uploadIcon: makeIconProp('photograph'),
   uploadText: String,
   deletable: truthProp,
   reupload: Boolean,
@@ -372,7 +375,10 @@ export default defineComponent({
           style={getSizeStyle(props.previewSize)}
           onClick={onClickUpload}
         >
-          <Icon name={props.uploadIcon} class={bem('upload-icon')} />
+          <Icon
+            name={withBuiltin(props.uploadIcon, IconPhotograph)}
+            class={bem('upload-icon')}
+          />
           {props.uploadText && (
             <span class={bem('upload-text')}>{props.uploadText}</span>
           )}

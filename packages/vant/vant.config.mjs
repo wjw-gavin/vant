@@ -6,6 +6,21 @@ export default {
     namedExport: true,
     skipInstall: ['lazyload'],
     packageManager: 'pnpm',
+    configureVite(config) {
+      const { entry, formats } = config.build.lib;
+
+      // CDN users have no import step, and may call `vant.showToast` or
+      // `app.use(vant.Button)` without `app.use(vant)`.
+      if (formats.includes('umd')) {
+        config.plugins = [
+          {
+            name: 'vant:register-all-icons',
+            transform: (code, id) =>
+              id === entry ? `${code}\nAllIcons.install();` : undefined,
+          },
+        ];
+      }
+    },
     extensions: {
       esm: '.mjs',
     },
@@ -96,6 +111,10 @@ location.href = location.href.replace('youzan.github.io', 'vant-ui.github.io');
               {
                 path: 'migrate-from-v3',
                 title: '从 v3 升级到 v4',
+              },
+              {
+                path: 'migrate-from-v4',
+                title: '从 v4 升级到 v5',
               },
               {
                 path: 'contribution',
@@ -568,6 +587,10 @@ location.href = location.href.replace('youzan.github.io', 'vant-ui.github.io');
               {
                 path: 'migrate-from-v3',
                 title: 'Upgrade from v3 to v4',
+              },
+              {
+                path: 'migrate-from-v4',
+                title: 'Upgrade from v4 to v5',
               },
               {
                 path: 'contribution',

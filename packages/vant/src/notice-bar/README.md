@@ -99,7 +99,7 @@ app.use(NoticeBar);
 | text | Notice text content | _string_ | `''` |
 | color | Text color | _string_ | `#ed6a0c` |
 | background | Background color | _string_ | `#fffbe8` |
-| left-icon | Left Icon | _string_ | - |
+| left-icon | Left Icon | _string \| Component_ | - |
 | delay | Animation delay (s) | _number \| string_ | `1` |
 | speed | Scroll speed (px/s) | _number \| string_ | `60` |
 | scrollable | Whether to scroll content | _boolean_ | - |

@@ -1,13 +1,13 @@
 import type { DropdownItemProps } from './DropdownItem';
 import type { VNode, ComponentPublicInstance } from 'vue';
-import type { Numeric } from '../utils';
+import type { Numeric, IconValue } from '../utils';
 
 export type DropdownItemOptionValue = Numeric | boolean;
 
 export type DropdownItemOption = {
   disabled?: boolean;
   text: string;
-  icon?: string;
+  icon?: IconValue;
   value: DropdownItemOptionValue;
 };
 

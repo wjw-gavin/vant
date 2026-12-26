@@ -3,7 +3,7 @@ import type {
   TeleportProps,
   ComponentPublicInstance,
 } from 'vue';
-import type { Interceptor } from '../utils';
+import type { Interceptor, IconValue } from '../utils';
 import type { SwipeToOptions } from '../swipe';
 import type { PopupCloseIconPosition } from '../popup';
 import type { ImagePreviewProps } from './ImagePreview';
@@ -19,7 +19,7 @@ export type ImagePreviewOptions = {
   className?: unknown;
   showIndex?: boolean;
   closeable?: boolean;
-  closeIcon?: string;
+  closeIcon?: IconValue;
   transition?: string;
   beforeClose?: Interceptor;
   doubleScale?: boolean;

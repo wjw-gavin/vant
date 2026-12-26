@@ -235,7 +235,7 @@ Vant 中导出了以下 ImagePreview 相关的辅助函数：
 | maxZoom | 手势缩放时，最大缩放比例 | _number \| string_ | `3` |
 | minZoom | 手势缩放时，最小缩放比例 | _number \| string_ | `1/3` |
 | closeable | 是否显示关闭图标 | _boolean_ | `false` |
-| closeIcon | 关闭图标名称或图片链接 | _string_ | `clear` |
+| closeIcon | 关闭图标名称或图片链接 | _string \| Component_ | `clear` |
 | closeIconPosition | 关闭图标位置，可选值为 `top-left`<br>`bottom-left` `bottom-right` | _string_ | `top-right` |
 | transition | 动画类名，等价于 [transition](https://cn.vuejs.org/api/built-in-components.html#transition) 的 `name` 属性 | _string_ | `van-fade` |
 | overlayClass | 自定义遮罩层类名 | _string \| Array \| object_ | - |
@@ -265,7 +265,7 @@ Vant 中导出了以下 ImagePreview 相关的辅助函数：
 | max-zoom | 手势缩放时，最大缩放比例 | _number \| string_ | `3` |
 | min-zoom | 手势缩放时，最小缩放比例 | _number \| string_ | `1/3` |
 | closeable | 是否显示关闭图标 | _boolean_ | `false` |
-| close-icon | 关闭图标名称或图片链接 | _string_ | `clear` |
+| close-icon | 关闭图标名称或图片链接 | _string \| Component_ | `clear` |
 | close-icon-position | 关闭图标位置，可选值为 `top-left`<br>`bottom-left` `bottom-right` | _string_ | `top-right` |
 | transition | 动画类名，等价于 [transition](https://cn.vuejs.org/api/built-in-components.html#transition) 的 `name` 属性 | _string_ | `van-fade` |
 | overlay-class | 自定义遮罩层类名 | _string \| Array \| object_ | - |

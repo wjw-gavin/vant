@@ -97,7 +97,7 @@ Use `badge` prop to show badge in icon.
 | Attribute | Description | Type | Default |
 | --- | --- | --- | --- |
 | text | Button text | _string_ | - |
-| icon | Icon | _string_ | - |
+| icon | Icon | _string \| Component_ | - |
 | color | Icon color | _string_ | `#323233` |
 | icon-class | Icon class name | _string \| Array \| object_ | `''` |
 | icon-prefix | Icon className prefix | _string_ | `van-icon` |
@@ -116,7 +116,7 @@ Use `badge` prop to show badge in icon.
 | text | Button text | _string_ | - |
 | type | Button type, Can be set to `default` `primary` `success` `warning` `danger` | _string_ | `default` |
 | color | Button color, support linear-gradient | _string_ | - |
-| icon | Left Icon | _string_ | - |
+| icon | Left Icon | _string \| Component_ | - |
 | disabled | Whether to disable button | _boolean_ | `false` |
 | loading | Whether to show loading status | _boolean_ | `false` |
 | url | Link | _string_ | - |

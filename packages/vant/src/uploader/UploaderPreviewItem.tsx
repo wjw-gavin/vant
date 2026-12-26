@@ -14,7 +14,9 @@ import {
 } from '../utils';
 
 // Components
+import { IconClose, IconCross, IconDescription } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { Image, ImageFit } from '../image';
 import { Loading } from '../loading';
 
@@ -45,7 +47,10 @@ export default defineComponent({
       if (status === 'uploading' || status === 'failed') {
         const MaskIcon =
           status === 'failed' ? (
-            <Icon name="close" class={bem('mask-icon')} />
+            <Icon
+              name={withBuiltin('close', IconClose)}
+              class={bem('mask-icon')}
+            />
           ) : (
             <Loading class={bem('loading')} />
           );
@@ -88,7 +93,10 @@ export default defineComponent({
             {slot ? (
               slot()
             ) : (
-              <Icon name="cross" class={bem('preview-delete-icon')} />
+              <Icon
+                name={withBuiltin('cross', IconCross)}
+                class={bem('preview-delete-icon')}
+              />
             )}
           </div>
         );
@@ -126,7 +134,10 @@ export default defineComponent({
 
       return (
         <div class={bem('file')} style={getSizeStyle(props.previewSize)}>
-          <Icon class={bem('file-icon')} name="description" />
+          <Icon
+            class={bem('file-icon')}
+            name={withBuiltin('description', IconDescription)}
+          />
           <div class={[bem('file-name'), 'van-ellipsis']}>
             {item.file ? item.file.name : item.url}
           </div>

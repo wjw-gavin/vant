@@ -9,9 +9,9 @@ import {
 import {
   truthProp,
   numericProp,
+  makeIconProp,
   makeArrayProp,
   createNamespace,
-  makeStringProp,
 } from '../utils';
 
 // Components
@@ -33,7 +33,7 @@ export const addressListProps = {
   showAddButton: truthProp,
   addButtonText: String,
   defaultTagText: String,
-  rightIcon: makeStringProp('edit'),
+  rightIcon: makeIconProp('edit'),
 };
 
 export type AddressListProps = ExtractPropTypes<typeof addressListProps>;

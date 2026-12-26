@@ -144,7 +144,7 @@ app.use(CellGroup);
 | value | Right text | _number \| string_ | - |
 | label | Description below the title | _number \| string_ | - |
 | size | Size, can be set to `large` `normal` | _string_ | - |
-| icon | Left Icon | _string_ | - |
+| icon | Left Icon | _string \| Component_ | - |
 | icon-prefix | Icon className prefix | _string_ | `van-icon` |
 | tag | Custom element tag | _string_ | `div` |
 | url | Link URL | _string_ | - |

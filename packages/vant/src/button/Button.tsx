@@ -8,6 +8,7 @@ import {
 // Utils
 import {
   extend,
+  iconProp,
   numericProp,
   preventDefault,
   makeStringProp,
@@ -33,7 +34,7 @@ const [name, bem] = createNamespace('button');
 export const buttonProps = extend({}, routeProps, {
   tag: makeStringProp<keyof HTMLElementTagNameMap>('button'),
   text: String,
-  icon: String,
+  icon: iconProp,
   type: makeStringProp<ButtonType>('default'),
   size: makeStringProp<ButtonSize>('normal'),
   color: String,

@@ -329,7 +329,7 @@ Use `label-align` prop to align the input value, can be set to `center`, `right`
 | required | Whether to show required mark | _boolean \| 'auto'_ | `null` |
 | center | Whether to center content vertically | _boolean_ | `true` |
 | clearable | Whether to be clearable | _boolean_ | `false` |
-| clear-icon | Clear icon name | _string_ | `clear` |
+| clear-icon | Clear icon name | _string \| Component_ | `clear` |
 | clear-trigger | When to display the clear icon, `always` means to display the icon when value is not empty, `focus` means to display the icon when input is focused | _FieldClearTrigger_ | `focus` |
 | clickable | Whether to show click feedback when clicked | _boolean_ | `false` |
 | is-link | Whether to show link icon | _boolean_ | `false` |
@@ -346,8 +346,8 @@ Use `label-align` prop to align the input value, can be set to `center`, `right`
 | label-align | Label align, can be set to `center` `right` `top` | _FieldTextAlign_ | `left` |
 | input-align | Input align, can be set to `center` `right` | _FieldTextAlign_ | `left` |
 | autosize | Textarea auto resize, can accept an object,<br>e.g. { maxHeight: 100, minHeight: 50 } | _boolean \| FieldAutosizeConfig_ | `false` |
-| left-icon | Left side icon name | _string_ | - |
-| right-icon | Right side icon name | _string_ | - |
+| left-icon | Left side icon name | _string \| Component_ | - |
+| right-icon | Right side icon name | _string \| Component_ | - |
 | icon-prefix | Icon className prefix | _string_ | `van-icon` |
 | rules | Form validation rules | _FieldRule[]_ | - |
 | autocomplete | HTML native attribute, see [MDN - autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) | _string_ | - |

@@ -26,7 +26,9 @@ import { useExpose } from '../composables/use-expose';
 
 // Components
 import { Cell } from '../cell';
+import { IconSuccess } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { Popup } from '../popup';
 
 // Types
@@ -148,7 +150,7 @@ export default defineComponent({
             <Icon
               class={bem('icon')}
               color={disabled ? undefined : activeColor}
-              name="success"
+              name={withBuiltin('success', IconSuccess)}
             />
           );
         }

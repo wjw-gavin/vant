@@ -5,7 +5,9 @@ import { createNamespace, unknownProp, type Numeric } from '../utils';
 
 // Components
 import { Tag } from '../tag';
+import { IconEdit } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { Cell } from '../cell';
 import { Radio } from '../radio';
 import { Button } from '../button';
@@ -49,7 +51,7 @@ export default defineComponent({
 
       const renderEditIcon = () => (
         <Icon
-          name="edit"
+          name={withBuiltin('edit', IconEdit)}
           class={bem('edit')}
           onClick={(event) => {
             event.stopPropagation();

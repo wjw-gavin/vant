@@ -233,7 +233,7 @@ Use `teleport` prop to specify mount location.
 | close-on-popstate | Whether to close when popstate | _boolean_ | `false` |
 | close-on-click-overlay | Whether to close when overlay is clicked | _boolean_ | `true` |
 | closeable | Whether to show close icon | _boolean_ | `false` |
-| close-icon | Close icon name | _string_ | `cross` |
+| close-icon | Close icon name | _string \| Component_ | `cross` |
 | close-icon-position | Close Icon Position, can be set to `top-left` `bottom-left` `bottom-right` | _string_ | `top-right` |
 | before-close | Callback function before close | _(action: string) => boolean \| Promise\<boolean\>_ | - |
 | icon-prefix | Icon className prefix | _string_ | `van-icon` |

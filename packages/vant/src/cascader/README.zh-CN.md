@@ -338,7 +338,7 @@ export default {
 | swipeable | 是否开启手势左右滑动切换 | _boolean_ | `true` |
 | closeable | 是否显示关闭图标 | _boolean_ | `true` |
 | show-header | 是否展示标题栏 | _boolean_ | `true` |
-| close-icon | 关闭图标名称或图片链接，等同于 Icon 组件的 [name 属性](#/zh-CN/icon#props) | _string_ | `cross` |
+| close-icon | 关闭图标名称或图片链接，等同于 Icon 组件的 [name 属性](#/zh-CN/icon#props) | _string \| Component_ | `cross` |
 | field-names | 自定义 `options` 结构中的字段 | _CascaderFieldNames_ | `{ text: 'text', value: 'value', children: 'children' }` |
 
 ### CascaderOption 数据结构

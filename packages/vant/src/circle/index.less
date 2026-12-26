@@ -16,7 +16,8 @@
   height: var(--van-circle-size);
   text-align: center;
 
-  svg {
+  // only the ring, not an icon in the default slot
+  > svg:first-child {
     position: absolute;
     top: 0;
     left: 0;

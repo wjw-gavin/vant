@@ -19,6 +19,7 @@ import {
   Interceptor,
   windowWidth,
   windowHeight,
+  makeIconProp,
   makeArrayProp,
   makeStringProp,
   makeNumericProp,
@@ -32,7 +33,9 @@ import { useRect } from '@vant/use';
 import { useExpose } from '../composables/use-expose';
 
 // Components
+import { IconClear } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { Swipe, SwipeInstance, SwipeToOptions } from '../swipe';
 import { Popup, PopupCloseIconPosition } from '../popup';
 import ImagePreviewItem from './ImagePreviewItem';
@@ -64,7 +67,7 @@ export const imagePreviewProps = {
   closeable: Boolean,
   showIndex: truthProp,
   className: unknownProp,
-  closeIcon: makeStringProp('clear'),
+  closeIcon: makeIconProp('clear'),
   transition: String,
   beforeClose: Function as PropType<Interceptor>,
   doubleScale: truthProp,
@@ -204,7 +207,7 @@ export default defineComponent({
         return (
           <Icon
             role="button"
-            name={props.closeIcon}
+            name={withBuiltin(props.closeIcon, IconClear)}
             class={[
               bem('close-icon', props.closeIconPosition),
               HAPTICS_FEEDBACK,

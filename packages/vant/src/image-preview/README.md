@@ -232,7 +232,7 @@ Vant exports following ImagePreview utility functions:
 | maxZoom | Max zoom | _number \| string_ | `3` |
 | minZoom | Min zoom | _number \| string_ | `1/3` |
 | closeable | Whether to show close icon | _boolean_ | `false` |
-| closeIcon | Close icon name | _string_ | `clear` |
+| closeIcon | Close icon name | _string \| Component_ | `clear` |
 | closeIconPosition | Close icon position, can be set to `top-left` `bottom-left` `bottom-right` | _string_ | `top-right` |
 | transition | Transition, equivalent to `name` prop of [transition](https://vuejs.org/api/built-in-components.html#transition) | _string_ | `van-fade` |
 | overlayClass | Custom overlay class | _string \| Array \| object_ | - |
@@ -260,7 +260,7 @@ Vant exports following ImagePreview utility functions:
 | max-zoom | Max zoom | _number \| string_ | `3` |
 | min-zoom | Min zoom | _number \| string_ | `1/3` |
 | closeable | Whether to show close icon | _boolean_ | `false` |
-| close-icon | Close icon name | _string_ | `clear` |
+| close-icon | Close icon name | _string \| Component_ | `clear` |
 | close-icon-position | Close icon position, can be set to `top-left` `bottom-left` `bottom-right` | _string_ | `top-right` |
 | transition | Transition, equivalent to `name` prop of [transition](https://vuejs.org/api/built-in-components.html#transition) | _string_ | `van-fade` |
 | overlay-class | Custom overlay class | _string \| Array \| object_ | - |

@@ -197,6 +197,46 @@ Components({
 
 此选项已废弃，请使用 `module` 选项来设置模块类型。
 
+### icons
+
+是否自动引入 `@vant/icons` 中的图标组件，比如 `<IconFire />`。只有用到的图标会被打包。
+
+此选项需要 `@vant/auto-import-resolver` 1.4.0 或更高版本，并且需要在项目中安装 `@vant/icons` 4 或更高版本。
+
+- **Type：** `boolean`
+- **Default：** `false`
+- **Example：**
+
+```ts
+Components({
+  resolvers: [
+    VantResolver({
+      icons: true,
+    }),
+  ],
+});
+```
+
+```html
+<template>
+  <IconFire size="24" />
+</template>
+```
+
+所有名称以 `Icon` 加一个大写字母开头的组件，都会从 `@vant/icons` 中引入。如果你的项目全局注册了这样的组件，请将它的名称添加到 `exclude` 选项中。
+
+`unplugin-vue-components` 只处理标签。如果需要在不手动引入的情况下将图标传给 prop，比如 `<van-button :icon="IconPlus" />`（需要 Vant 5 或更高版本），请同时配置 `unplugin-auto-import`：
+
+```ts
+import * as icons from '@vant/icons';
+
+AutoImport({
+  imports: [{ '@vant/icons': Object.keys(icons) }],
+  resolvers: [VantResolver()],
+  vueTemplate: true,
+});
+```
+
 ### exclude
 
 设置不自动引入的组件或 API。

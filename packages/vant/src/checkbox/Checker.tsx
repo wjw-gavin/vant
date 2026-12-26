@@ -8,7 +8,9 @@ import {
   makeRequiredProp,
   type Numeric,
 } from '../utils';
+import { IconMinus, IconSuccess } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 
 import type { RadioShape } from '../radio';
 
@@ -138,7 +140,11 @@ export default defineComponent({
             slots.icon({ checked, disabled: disabled.value })
           ) : shape.value !== 'dot' ? (
             <Icon
-              name={indeterminate ? 'minus' : 'success'}
+              name={withBuiltin(
+                indeterminate ? 'minus' : 'success',
+                IconMinus,
+                IconSuccess,
+              )}
               style={iconStyle.value}
             />
           ) : (

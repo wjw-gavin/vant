@@ -1,5 +1,11 @@
 import { defineComponent, type ExtractPropTypes, type InjectionKey } from 'vue';
-import { makeStringProp, makeNumericProp, createNamespace } from '../utils';
+import {
+  iconProp,
+  makeIconProp,
+  makeStringProp,
+  makeNumericProp,
+  createNamespace,
+} from '../utils';
 import { useChildren } from '@vant/use';
 
 const [name, bem] = createNamespace('steps');
@@ -9,11 +15,11 @@ export type StepsDirection = 'horizontal' | 'vertical';
 export const stepsProps = {
   active: makeNumericProp(0),
   direction: makeStringProp<StepsDirection>('horizontal'),
-  activeIcon: makeStringProp('checked'),
+  activeIcon: makeIconProp('checked'),
   iconPrefix: String,
-  finishIcon: String,
+  finishIcon: iconProp,
   activeColor: String,
-  inactiveIcon: String,
+  inactiveIcon: iconProp,
   inactiveColor: String,
 };
 

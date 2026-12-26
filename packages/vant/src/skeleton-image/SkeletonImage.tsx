@@ -7,7 +7,9 @@ import {
   createNamespace,
 } from '../utils';
 
+import { IconPhoto } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 
 const [name, bem] = createNamespace('skeleton-image');
 
@@ -31,7 +33,7 @@ export default defineComponent({
         class={bem([props.imageShape])}
         style={getSizeStyle(props.imageSize)}
       >
-        <Icon name={'photo'} class={bem('icon')} />
+        <Icon name={withBuiltin('photo', IconPhoto)} class={bem('icon')} />
       </div>
     );
   },

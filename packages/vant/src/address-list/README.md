@@ -91,7 +91,7 @@ export default {
 | show-add-button | Whether to show add button | _boolean_ | `true` |
 | add-button-text | Add button text | _string_ | `Add new address` |
 | default-tag-text | Default tag text | _string_ | - |
-| right-icon `v4.5.0` | Right Icon | _string_ | `edit` |
+| right-icon `v4.5.0` | Right Icon | _string \| Component_ | `edit` |
 
 ### Events
 

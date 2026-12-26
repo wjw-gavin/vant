@@ -61,7 +61,7 @@ test('should change inactive icon when using inactive-icon prop', () => {
   const wrapper = mount({
     render() {
       return (
-        <Steps active={0} inactiveIcon="foo">
+        <Steps active={0} inactiveIcon="star">
           <Step>A</Step>
           <Step>B</Step>
         </Steps>
@@ -70,7 +70,7 @@ test('should change inactive icon when using inactive-icon prop', () => {
   });
 
   const steps = wrapper.findAll('.van-step');
-  expect(steps[1].find('.van-icon-foo').exists()).toBeTruthy();
+  expect(steps[1].find('.van-icon-star').exists()).toBeTruthy();
   expect(steps[1].html()).toMatchSnapshot();
 });
 
@@ -78,7 +78,7 @@ test('should change finish icon when using finish-icon prop', () => {
   const wrapper = mount({
     render() {
       return (
-        <Steps active={1} finishIcon="foo">
+        <Steps active={1} finishIcon="star">
           <Step>A</Step>
           <Step>B</Step>
         </Steps>
@@ -87,7 +87,7 @@ test('should change finish icon when using finish-icon prop', () => {
   });
 
   const firstStep = wrapper.find('.van-step');
-  expect(firstStep.find('.van-icon-foo').exists()).toBeTruthy();
+  expect(firstStep.find('.van-icon-star').exists()).toBeTruthy();
   expect(firstStep.html()).toMatchSnapshot();
 });
 

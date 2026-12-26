@@ -4,7 +4,8 @@ import VanTabs from '../../tabs';
 import VanTab from '../../tab';
 import VanRow from '../../row';
 import VanCol from '../../col';
-import icons from '@vant/icons';
+import { IconCartO, IconFireO } from '@vant/icons';
+import icons from '@vant/icons/names';
 import { ref } from 'vue';
 import { cdnURL, useTranslate } from '../../../docs/site';
 import { showNotify } from '../../notify';
@@ -47,6 +48,7 @@ const t = useTranslate({
     demo: '用法示例',
     color: '图标颜色',
     size: '图标大小',
+    component: '使用图标组件',
   },
   'en-US': {
     title: 'Icon List',
@@ -58,6 +60,7 @@ const t = useTranslate({
     demo: 'Demo',
     color: 'Icon Color',
     size: 'Icon Size',
+    component: 'Using Icon Components',
   },
 });
 
@@ -142,6 +145,17 @@ const copy = (icon: string, option: Record<string, unknown> = {}) => {
           </van-col>
           <van-col span="6" @click="copy(demoIcon, { size: '3rem' })">
             <van-icon :name="demoIcon" size="3rem" />
+          </van-col>
+        </van-row>
+      </demo-block>
+
+      <demo-block :title="t('component')">
+        <van-row>
+          <van-col span="6">
+            <van-icon :name="IconCartO" />
+          </van-col>
+          <van-col span="6">
+            <van-icon :name="IconFireO" color="#ee0a24" />
           </van-col>
         </van-row>
       </demo-block>

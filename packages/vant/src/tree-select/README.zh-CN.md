@@ -207,7 +207,7 @@ export default {
 | items | 分类显示所需的数据 | _TreeSelectItem[]_ | `[]` |
 | height | 高度，默认单位为`px` | _number \| string_ | `300` |
 | max | 右侧项最大选中个数 | _number \| string_ | `Infinity` |
-| selected-icon | 自定义右侧栏选中状态的图标 | _string_ | `success` |
+| selected-icon | 自定义右侧栏选中状态的图标 | _string \| Component_ | `success` |
 
 ### Events
 

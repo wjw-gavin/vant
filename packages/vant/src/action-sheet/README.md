@@ -212,7 +212,7 @@ export default {
 | cancel-text | Text of cancel button | _string_ | - |
 | description | Description above the options | _string_ | - |
 | closeable | Whether to show close icon | _boolean_ | `true` |
-| close-icon | Close icon name | _string_ | `cross` |
+| close-icon | Close icon name | _string \| Component_ | `cross` |
 | duration | Transition duration, unit second | _number \| string_ | `0.3` |
 | z-index | Set the z-index to a fixed value | _number \| string_ | `2000+` |
 | round | Whether to show round corner | _boolean_ | `true` |
@@ -235,7 +235,7 @@ export default {
 | name | Title | _string_ |
 | subname | Subtitle | _string_ |
 | color | Text color | _string_ |
-| icon `v4.8.6` | Icon name or URL | _string_ |
+| icon `v4.8.6` | Icon name or URL | _string \| Component_ |
 | className | className for the option | _string \| Array \| object_ |
 | loading | Whether to be loading status | _boolean_ |
 | disabled | Whether to be disabled | _boolean_ |

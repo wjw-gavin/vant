@@ -30,7 +30,9 @@ import { throttle } from '../lazyload/vue-lazyload/util';
 import { useEventListener, getScrollParent } from '@vant/use';
 
 // Components
+import { IconBackTop } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 
 const [name, bem] = createNamespace('back-top');
 
@@ -149,7 +151,10 @@ export default defineComponent({
           {slots.default ? (
             slots.default()
           ) : (
-            <Icon name="back-top" class={bem('icon')} />
+            <Icon
+              name={withBuiltin('back-top', IconBackTop)}
+              class={bem('icon')}
+            />
           )}
         </div>
       );

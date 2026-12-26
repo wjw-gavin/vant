@@ -163,6 +163,21 @@ exports[`should render demo and match snapshot 1`] = `
           </div>
         </div>
       </div>
+      <div>
+        <div class="van-row">
+          <div class="van-col van-col--6">
+            <i class="van-badge__wrapper van-icon van-icon-cart-o">
+            </i>
+          </div>
+          <div class="van-col van-col--6">
+            <i
+              class="van-badge__wrapper van-icon van-icon-fire-o"
+              style="color: rgb(238, 10, 36);"
+            >
+            </i>
+          </div>
+        </div>
+      </div>
     </div>
     <div
       id="van-tab"

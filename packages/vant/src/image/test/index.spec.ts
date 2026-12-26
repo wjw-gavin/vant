@@ -97,13 +97,13 @@ test('should not render error placeholder when show-error prop is false', async 
 test('should change error icon when using error-icon prop', async () => {
   const wrapper = mount(VanImage, {
     props: {
-      errorIcon: 'error',
+      errorIcon: 'fail',
       src: IMAGE_URL,
     },
   });
 
   await wrapper.find('img').trigger('error');
-  expect(wrapper.find('.van-icon-error').exists()).toBeTruthy();
+  expect(wrapper.find('.van-icon-fail').exists()).toBeTruthy();
 });
 
 test('should change loading icon when using loading-icon prop', () => {
@@ -168,7 +168,7 @@ test('should change error icon size when using icon-size prop', async () => {
     props: {
       src: IMAGE_URL,
       iconSize: '3rem',
-      errorIcon: 'error',
+      errorIcon: 'fail',
     },
   });
   await wrapper.find('img').trigger('error');

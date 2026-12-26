@@ -8,7 +8,7 @@ import {
 } from 'vue';
 
 // Utils
-import { isDef, createNamespace, makeNumericProp } from '../utils';
+import { isDef, iconProp, createNamespace, makeNumericProp } from '../utils';
 
 // Composables
 import {
@@ -22,7 +22,9 @@ import { useExpose } from '../composables/use-expose';
 import { onPopupReopen } from '../composables/on-popup-reopen';
 
 // Components
+import { IconArrow, IconCross } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 
 // Types
 import { NoticeBarMode } from './types';
@@ -35,7 +37,7 @@ export const noticeBarProps = {
   color: String,
   delay: makeNumericProp(1),
   speed: makeNumericProp(60),
-  leftIcon: String,
+  leftIcon: iconProp,
   wrapable: Boolean,
   background: String,
   scrollable: {
@@ -101,7 +103,7 @@ export default defineComponent({
       if (name) {
         return (
           <Icon
-            name={name}
+            name={withBuiltin(name, IconArrow, IconCross)}
             class={bem('right-icon')}
             onClick={onClickRightIcon}
           />

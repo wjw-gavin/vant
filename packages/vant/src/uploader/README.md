@@ -347,7 +347,7 @@ export default {
 | result-type | Type of file read result, can be set to `file` `text` | _string_ | `dataUrl` |
 | upload-text | Upload text | _string_ | - |
 | image-fit | Preview image fit mode | _string_ | `cover` |
-| upload-icon | Upload icon | _string_ | `photograph` |
+| upload-icon | Upload icon | _string \| Component_ | `photograph` |
 
 > Tips: accept, capture and multiple are the attributes of the native input tag, there may be some compatibility issues under different systems and WebView.
 

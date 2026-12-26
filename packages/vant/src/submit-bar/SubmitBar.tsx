@@ -5,6 +5,7 @@ import {
   type ExtractPropTypes,
 } from 'vue';
 import {
+  iconProp,
   truthProp,
   makeStringProp,
   makeNumericProp,
@@ -24,7 +25,7 @@ export const submitBarProps = {
   tip: String,
   label: String,
   price: Number,
-  tipIcon: String,
+  tipIcon: iconProp,
   loading: Boolean,
   currency: makeStringProp('¥'),
   disabled: Boolean,

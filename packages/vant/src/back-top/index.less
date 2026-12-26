@@ -42,5 +42,17 @@
   &__icon {
     font-size: var(--van-back-top-icon-size);
     font-weight: var(--van-font-bold);
+
+    // The svg counterpart of the bold font weight. The width is in units of the
+    // viewBox, so it must not reach a registered icon on another grid.
+    .van-icon__svg[viewBox='0 0 1024 1024'] {
+      stroke: currentColor;
+      stroke-width: 32;
+
+      // Safari made the icon font only slightly bolder
+      @supports (font: -apple-system-body) {
+        stroke-width: 6;
+      }
+    }
   }
 }

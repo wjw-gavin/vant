@@ -1,5 +1,6 @@
 import { inBrowser } from '@vant/use';
 import Locale from '../../src/locale';
+import { AllIcons } from '../../src/all-icons';
 import enUS from '../../src/locale/lang/en-US';
 import { camelize, createTranslate } from '../../src/utils';
 import type { App } from 'vue';
@@ -88,6 +89,10 @@ export function initDemoLocale() {
 }
 
 initDemoLocale();
+
+// The demos use icon names. Keep this next to `useTranslate`: a module without
+// a used export is dropped from the production site.
+AllIcons.install();
 
 let demoUid = 0;
 

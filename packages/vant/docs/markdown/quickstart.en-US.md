@@ -59,12 +59,12 @@ If you only need to develop a simple HTML page, you can directly include the CDN
 <!-- import style -->
 <link
   rel="stylesheet"
-  href="https://fastly.jsdelivr.net/npm/vant@4/lib/index.css"
+  href="https://fastly.jsdelivr.net/npm/vant@5/lib/index.css"
 />
 
 <!-- import script -->
 <script src="https://fastly.jsdelivr.net/npm/vue@3"></script>
-<script src="https://fastly.jsdelivr.net/npm/vant@4/lib/vant.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/vant@5/lib/vant.min.js"></script>
 
 <script>
   // Render the Button component
@@ -118,6 +118,16 @@ app.use(Button);
 ```
 
 > Tip: Vant supports Tree Shaking by default, so you don't need to configure any plugins, the unused JS code will be removed by Tree Shaking, but CSS styles cannot be optimized by it.
+
+To use icon names such as `<van-button icon="plus" />`, you also need to register the icons. This is not needed with `app.use(Vant)`.
+
+```js
+import { AllIcons } from 'vant';
+
+app.use(AllIcons);
+```
+
+To bundle only the icons you use, see [Icon - Import Icons on Demand](#/en-US/icon#import-icons-on-demand).
 
 ### Import on demand
 
@@ -254,6 +264,28 @@ Then you can using components from Vant in the template, the `unplugin-vue-compo
 </script>
 ```
 
+#### 4. Using Icons
+
+The plugins don't handle icon names such as `icon="plus"`. Register the icons in the entry file to use them by name:
+
+```js
+import { createApp } from 'vue';
+import { AllIcons } from 'vant';
+
+const app = createApp();
+app.use(AllIcons);
+```
+
+To bundle only the icons you use, register some of them with [registerIcons](#/en-US/icon#import-icons-on-demand), or pass [icon components](#/en-US/icon#using-icon-components) instead of names.
+
+After installing `@vant/icons` and enabling the [icons](https://github.com/youzan/vant/tree/main/packages/vant-auto-import-resolver#icons) option of `VantResolver`, which requires `@vant/auto-import-resolver` >= 1.4.0, you can also use icon components in the template without importing them:
+
+```html
+<template>
+  <IconPlus />
+</template>
+```
+
 #### Tips
 
 - "Full Import" and "On-demand Import" should not be used at the same time, otherwise it will lead to problems such as code duplication and style overrides.
@@ -304,4 +336,16 @@ Then you can using components from Vant in the template, Go to the [Nuxt documen
   <VanButton type="success" @click="showNotify('notify')">button</VanButton>
   <LazyVanButton type="default">lazy button</LazyVanButton>
 </template>
+```
+
+#### 4. Using Icons
+
+To use icon names such as `icon="plus"`, register the icons in a Nuxt plugin, for example `plugins/vant-icons.js`:
+
+```js
+import { AllIcons } from 'vant';
+
+export default defineNuxtPlugin((nuxtApp) => {
+  nuxtApp.vueApp.use(AllIcons);
+});
 ```

@@ -1,14 +1,75 @@
 {
   "name": "@vant/icons",
-  "version": "3.0.2",
-  "description": "vant icons",
-  "main": "./src/config.js",
-  "types": "./src/config.d.ts",
+  "version": "4.0.0",
+  "description": "SVG icons of Vant, as tree-shakable Vue components",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "typings": "dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "all": [
+        "./dist/all.d.ts"
+      ],
+      "names": [
+        "./dist/names.d.ts"
+      ],
+      "icons/*": [
+        "./dist/icons/*.d.ts"
+      ]
+    }
+  },
+  "bin": "bin/scan.mjs",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./all": {
+      "import": {
+        "types": "./dist/all.d.ts",
+        "default": "./dist/all.js"
+      },
+      "require": {
+        "types": "./dist/all.d.cts",
+        "default": "./dist/all.cjs"
+      }
+    },
+    "./names": {
+      "import": {
+        "types": "./dist/names.d.ts",
+        "default": "./dist/names.js"
+      },
+      "require": {
+        "types": "./dist/names.d.cts",
+        "default": "./dist/names.cjs"
+      }
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "import": "./dist/icons/*.js"
+    },
+    "./svg/*": "./svg/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
   "files": [
-    "src"
+    "bin",
+    "dist",
+    "svg"
   ],
   "scripts": {
-    "release": "vant-cli release"
+    "dev": "pnpm generate && rslib build --watch",
+    "generate": "node scripts/generate.mjs",
+    "build": "pnpm generate && rslib build",
+    "release": "vant-cli release",
+    "prepare": "pnpm build"
   },
   "publishConfig": {
     "access": "public",
@@ -21,5 +82,13 @@
   },
   "bugs": "https://github.com/vant-ui/vant/issues",
   "author": "chenjiahan",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@rslib/core": "^1.1.1",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.47"
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  }
 }

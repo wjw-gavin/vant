@@ -1,5 +1,45 @@
 ## Changelog
 
+## 4.0.0
+
+The icon font is replaced by SVG components for Vue 3. The names and shapes of the icons are unchanged.
+
+`@vant/icons` 4 is made for Vant 5. Vant 2 to 4 and Vant Weapp do not need this version, 3.x stays available for them.
+
+### Breaking Changes
+
+- remove the icon font and all Less files: `src/index.less`, `src/encode-woff2.less` and `src/common.less`
+- remove the `van-icon-*` CSS classes, the `vant-icon` font family and the `--van-icon-font-family` CSS var
+- move the lists of icon names from the default export of `@vant/icons` to `@vant/icons/names`, and remove the `name` field
+- add `vue` 3 as a peer dependency
+- only the entry points in the README can be imported, deep imports such as `@vant/icons/src/config` no longer work
+
+```diff
+- import icons from '@vant/icons';
++ import icons from '@vant/icons/names';
+
+  icons.basic;
+  icons.outline;
+  icons.filled;
+```
+
+```diff
+- @import '@vant/icons/src/index.less';
+- <i class="van-icon van-icon-cart-o"></i>
++ import { IconCartO } from '@vant/icons';
++ <IconCartO />
+```
+
+### Features
+
+- add a tree-shakable Vue component for every icon, such as `IconCartO` for `cart-o`, with `size` and `color` props
+- add `@vant/icons/all`, an object with all icons by name
+- add `@vant/icons/icons/<name>`, a single icon component
+- add `@vant/icons/svg/<name>.svg`, the source file of an icon
+- add `npx @vant/icons`, a command that finds the icon names in a project and prints the code to register them
+- add types: `VantIcon`, `VantIconProps` and `IconName`
+- add `arrow-double-left` and `arrow-double-right` icons
+
 ## 3.0.2
 
 - compatible with the browser range of Vant 2

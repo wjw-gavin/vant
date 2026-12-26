@@ -63,12 +63,12 @@ npm create rsbuild@latest
 <!-- 引入样式文件 -->
 <link
   rel="stylesheet"
-  href="https://fastly.jsdelivr.net/npm/vant@4/lib/index.css"
+  href="https://fastly.jsdelivr.net/npm/vant@5/lib/index.css"
 />
 
 <!-- 引入 Vue 和 Vant 的 JS 文件 -->
 <script src="https://fastly.jsdelivr.net/npm/vue@3"></script>
-<script src="https://fastly.jsdelivr.net/npm/vant@4/lib/vant.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/vant@5/lib/vant.min.js"></script>
 
 <script>
   // 在 #app 标签下渲染一个按钮组件
@@ -140,6 +140,16 @@ app.use(Button);
 Vant 支持多种组件注册方式，除了在 app 上全局注册组件，你也可以选择其他的方式，比如局部注册，详见 [组件注册](#/zh-CN/advanced-usage#zu-jian-zhu-ce) 章节。
 
 > 提示：Vant 默认支持 Tree Shaking，因此你不需要配置任何插件，通过 Tree Shaking 即可移除不需要的 JS 代码，但 CSS 样式无法通过这种方式优化，如果需要按需引入 CSS 样式，请参考下面的方法二。
+
+如果需要使用图标名称，比如 `<van-button icon="plus" />`，还需要注册图标。使用 `app.use(Vant)` 时则不需要这一步。
+
+```js
+import { AllIcons } from 'vant';
+
+app.use(AllIcons);
+```
+
+如果只想打包用到的图标，请参考 [Icon - 按需引入图标](#/zh-CN/icon#an-xu-yin-ru-tu-biao)。
 
 ### 方法二. 按需引入组件样式
 
@@ -276,6 +286,28 @@ module.exports = {
 </script>
 ```
 
+#### 4. 使用图标
+
+上述插件不会处理图标名称，比如 `icon="plus"`。如果需要通过名称来使用图标，请在入口文件中注册图标：
+
+```js
+import { createApp } from 'vue';
+import { AllIcons } from 'vant';
+
+const app = createApp();
+app.use(AllIcons);
+```
+
+如果只想打包用到的图标，可以通过 [registerIcons](#/zh-CN/icon#an-xu-yin-ru-tu-biao) 注册一部分图标，或是传入[图标组件](#/zh-CN/icon#shi-yong-tu-biao-zu-jian)来代替图标名称。
+
+安装 `@vant/icons` 并开启 `VantResolver` 的 [icons](https://github.com/youzan/vant/blob/main/packages/vant-auto-import-resolver/README.zh-CN.md#icons) 选项后（需要 `@vant/auto-import-resolver` >= 1.4.0），还可以在模板中直接使用图标组件，不需要手动引入：
+
+```html
+<template>
+  <IconPlus />
+</template>
+```
+
 #### 使用提示
 
 - 请避免同时使用「全量引入」和「按需引入」这两种引入方式，否则会导致代码重复、样式错乱等问题。
@@ -326,6 +358,18 @@ export default defineNuxtConfig({
   <VanButton type="success" @click="showNotify('notify')">button</VanButton>
   <LazyVanButton type="default">lazy button</LazyVanButton>
 </template>
+```
+
+#### 4. 使用图标
+
+如果需要使用图标名称，比如 `icon="plus"`，请在 Nuxt 插件中注册图标，比如 `plugins/vant-icons.js`：
+
+```js
+import { AllIcons } from 'vant';
+
+export default defineNuxtPlugin((nuxtApp) => {
+  nuxtApp.vueApp.use(AllIcons);
+});
 ```
 
 ## 迁移提示

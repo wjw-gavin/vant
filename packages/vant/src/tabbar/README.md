@@ -187,7 +187,7 @@ export default {
 | Attribute | Description | Type | Default |
 | --- | --- | --- | --- |
 | name | Identifier | _number \| string_ | Item index |
-| icon | Icon name | _string_ | - |
+| icon | Icon name | _string \| Component_ | - |
 | icon-prefix | Icon className prefix | _string_ | `van-icon` |
 | dot | Whether to show red dot | _boolean_ | - |
 | badge | Content of the badge | _number \| string_ | `''` |

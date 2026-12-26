@@ -50,6 +50,38 @@ Vant 基于 CSS 变量提供了主题定制的能力，可以对组件样式进�
 
 在单文件组件、字符串模板和 JSX 中可以使用自闭合的自定义元素，因此不会出现这个问题。
 
+### 为什么图标没有显示？
+
+在开发环境中，浏览器控制台通常会提示缺少哪个图标。常见的原因有以下三种：
+
+#### 1. 图标名称没有注册
+
+按需引入 Vant 时，需要在入口文件中注册图标，才能使用 `icon="plus"` 这样的图标名称：
+
+```js
+import { AllIcons } from 'vant';
+
+app.use(AllIcons);
+```
+
+如果只想打包用到的图标，请参考[按需引入图标](#/zh-CN/icon#an-xu-yin-ru-tu-biao)。
+
+#### 2. 将图标组件作为字符串传入
+
+传入图标组件时，需要使用冒号进行绑定：
+
+```html
+<!-- 错误 -->
+<van-button icon="IconPlus" />
+
+<!-- 正确 -->
+<van-button :icon="IconPlus" />
+```
+
+#### 3. 设置了自定义的类名前缀
+
+如果设置了 `class-prefix` 或 `icon-prefix`，则需要在你自己的字体图标 CSS 中定义该图标，参见[自定义字体图标](#/zh-CN/icon#zi-ding-yi-zi-ti-tu-biao)。这种情况下控制台不会输出提示。
+
 ### 在 iOS 上无法触发组件的点击反馈效果？
 
 这是因为 iOS Safari 默认不会触发 `:active` 伪类，解决方法是在 `body` 标签上添加一个空的 `ontouchstart` 属性：

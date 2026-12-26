@@ -83,3 +83,6 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Check icon bundles
+        run: pnpm --dir ./packages/vant check:icons

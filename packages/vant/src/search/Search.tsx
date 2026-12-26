@@ -5,6 +5,7 @@ import {
   pick,
   extend,
   truthProp,
+  makeIconProp,
   preventDefault,
   makeStringProp,
   createNamespace,
@@ -16,7 +17,9 @@ import { useId } from '../composables/use-id';
 import { useExpose } from '../composables/use-expose';
 
 // Components
+import { IconSearch } from '@vant/icons';
 import { Field, FieldInstance } from '../field';
+import { withBuiltin } from '../icon/registry';
 
 // Types
 import type { SearchShape } from './types';
@@ -26,7 +29,7 @@ const [name, bem, t] = createNamespace('search');
 export const searchProps = extend({}, fieldSharedProps, {
   label: String,
   shape: makeStringProp<SearchShape>('square'),
-  leftIcon: makeStringProp('search'),
+  leftIcon: makeIconProp('search'),
   clearable: truthProp,
   actionText: String,
   background: String,
@@ -119,6 +122,7 @@ export default defineComponent({
 
     const renderField = () => {
       const fieldAttrs = extend({}, attrs, pick(props, fieldPropNames), {
+        leftIcon: withBuiltin(props.leftIcon, IconSearch),
         id: getInputId(),
       });
 

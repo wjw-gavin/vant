@@ -10,8 +10,8 @@ import {
   extend,
   truthProp,
   numericProp,
+  makeIconProp,
   makeArrayProp,
-  makeStringProp,
   createNamespace,
   HAPTICS_FEEDBACK,
   type Numeric,
@@ -23,7 +23,9 @@ import { useRefs } from '../composables/use-refs';
 // Components
 import { Tab } from '../tab';
 import { Tabs } from '../tabs';
+import { IconCross, IconSuccess } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 
 // Types
 import type { TabsClickTabEventParams } from '../tabs/types';
@@ -36,7 +38,7 @@ export const cascaderProps = {
   options: makeArrayProp<CascaderOption>(),
   closeable: truthProp,
   swipeable: truthProp,
-  closeIcon: makeStringProp('cross'),
+  closeIcon: makeIconProp('cross'),
   showHeader: truthProp,
   modelValue: numericProp,
   fieldNames: Object as PropType<CascaderFieldNames>,
@@ -200,7 +202,7 @@ export default defineComponent({
           </h2>
           {props.closeable ? (
             <Icon
-              name={props.closeIcon}
+              name={withBuiltin(props.closeIcon, IconCross)}
               class={[bem('close-icon'), HAPTICS_FEEDBACK]}
               onClick={onClose}
             />
@@ -238,7 +240,10 @@ export default defineComponent({
         >
           {Text}
           {selected ? (
-            <Icon name="success" class={bem('selected-icon')} />
+            <Icon
+              name={withBuiltin('success', IconSuccess)}
+              class={bem('selected-icon')}
+            />
           ) : null}
         </li>
       );

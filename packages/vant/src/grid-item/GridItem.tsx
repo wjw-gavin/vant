@@ -8,6 +8,7 @@ import {
 
 // Utils
 import {
+  iconProp,
   BORDER,
   extend,
   addUnit,
@@ -29,7 +30,7 @@ const [name, bem] = createNamespace('grid-item');
 export const gridItemProps = extend({}, routeProps, {
   dot: Boolean,
   text: String,
-  icon: String,
+  icon: iconProp,
   badge: numericProp,
   iconColor: String,
   iconPrefix: String,

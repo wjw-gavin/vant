@@ -168,7 +168,7 @@ With the combination of the Button and [Swipe component](<(/#/en-US/swipe)>), yo
 | size | Can be set to `large` `small` `mini` | _string_ | `normal` |
 | text | Text | _string_ | - |
 | color | Color, support linear-gradient | _string_ | - |
-| icon | Left Icon | _string_ | - |
+| icon | Left Icon | _string \| Component_ | - |
 | icon-prefix | Icon className prefix | _string_ | `van-icon` |
 | icon-position | Icon position, can be set to `right` | _string_ | `left` |
 | tag | HTML Tag | _string_ | `button` |

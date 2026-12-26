@@ -7,7 +7,13 @@ import {
 } from 'vue';
 
 // Utils
-import { createNamespace, extend, isObject, numericProp } from '../utils';
+import {
+  iconProp,
+  createNamespace,
+  extend,
+  isObject,
+  numericProp,
+} from '../utils';
 import { TABBAR_KEY } from '../tabbar/Tabbar';
 
 // Composables
@@ -22,7 +28,7 @@ const [name, bem] = createNamespace('tabbar-item');
 
 export const tabbarItemProps = extend({}, routeProps, {
   dot: Boolean,
-  icon: String,
+  icon: iconProp,
   name: numericProp,
   badge: numericProp,
   badgeProps: Object as PropType<Partial<BadgeProps>>,

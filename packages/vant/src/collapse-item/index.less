@@ -22,7 +22,8 @@
   }
 
   &__title {
-    .van-cell__right-icon::before {
+    .van-cell__right-icon::before,
+    .van-cell__right-icon .van-icon__svg {
       // using translateZ to fix safari rendering issues
       // see: https://github.com/vant-ui/vant/issues/8608
       transform: rotate(90deg) translateZ(0);
@@ -35,7 +36,8 @@
     }
 
     &--expanded {
-      .van-cell__right-icon::before {
+      .van-cell__right-icon::before,
+      .van-cell__right-icon .van-icon__svg {
         transform: rotate(-90deg);
       }
 

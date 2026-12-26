@@ -5,8 +5,8 @@ import {
   addUnit,
   truthProp,
   numericProp,
+  makeIconProp,
   preventDefault,
-  makeStringProp,
   makeNumberProp,
   makeNumericProp,
   createNamespace,
@@ -18,7 +18,9 @@ import { useRefs } from '../composables/use-refs';
 import { useTouch } from '../composables/use-touch';
 
 // Components
+import { IconStar, IconStarO } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 
 const [name, bem] = createNamespace('rate');
 
@@ -56,14 +58,14 @@ function getRateStatus(
 
 export const rateProps = {
   size: numericProp,
-  icon: makeStringProp('star'),
+  icon: makeIconProp('star'),
   color: String,
   count: makeNumericProp(5),
   gutter: numericProp,
   clearable: Boolean,
   readonly: Boolean,
   disabled: Boolean,
-  voidIcon: makeStringProp('star-o'),
+  voidIcon: makeIconProp('star-o'),
   allowHalf: Boolean,
   voidColor: String,
   touchable: truthProp,
@@ -258,7 +260,7 @@ export default defineComponent({
         >
           <Icon
             size={size}
-            name={isFull ? icon : voidIcon}
+            name={withBuiltin(isFull ? icon : voidIcon, IconStar, IconStarO)}
             class={bem('icon', { disabled, full: isFull })}
             color={disabled ? disabledColor : isFull ? color : voidColor}
             classPrefix={iconPrefix}
@@ -267,7 +269,7 @@ export default defineComponent({
             <Icon
               size={size}
               style={{ width: item.value + 'em' }}
-              name={isVoid ? voidIcon : icon}
+              name={withBuiltin(isVoid ? voidIcon : icon, IconStar, IconStarO)}
               class={bem('icon', ['half', { disabled, full: !isVoid }])}
               color={disabled ? disabledColor : isVoid ? voidColor : color}
               classPrefix={iconPrefix}

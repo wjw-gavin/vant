@@ -236,7 +236,7 @@ When calling the `showToast` and other related methods, the following options ar
 | position | Can be set to `top` `middle` `bottom` | _ToastPosition_ | `middle` |
 | message | Message | _string_ | `''` |
 | wordBreak | Can be set to `normal` `break-all` `break-word` | _ToastWordBreak_ | `'break-all'` |
-| icon | Custom icon | _string_ | - |
+| icon | Custom icon | _string \| Component_ | - |
 | iconSize | Custom icon size | _number \| string_ | `36px` |
 | iconPrefix | Icon className prefix | _string_ | `van-icon` |
 | overlay | Whether to show overlay | _boolean_ | `false` |
@@ -265,7 +265,7 @@ When using `Toast` as a component, the following props are supported:
 | position | Can be set to `top` `middle` `bottom` | _ToastPosition_ | `middle` |
 | message | Message | _string_ | `''` |
 | word-break | Can be set to `normal` `break-all` `break-word` | _ToastWordBreak_ | `'break-all'` |
-| icon | Custom icon | _string_ | - |
+| icon | Custom icon | _string \| Component_ | - |
 | icon-size | Custom icon size | _number \| string_ | `36px` |
 | icon-prefix | Icon className prefix | _string_ | `van-icon` |
 | overlay | Whether to show overlay | _boolean_ | `false` |

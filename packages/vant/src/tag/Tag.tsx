@@ -11,7 +11,9 @@ import {
   createNamespace,
   HAPTICS_FEEDBACK,
 } from '../utils';
+import { IconCross } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import type { TagType, TagSize } from './types';
 
 const [name, bem] = createNamespace('tag');
@@ -70,7 +72,7 @@ export default defineComponent({
 
       const CloseIcon = closeable && (
         <Icon
-          name="cross"
+          name={withBuiltin('cross', IconCross)}
           class={[bem('close'), HAPTICS_FEEDBACK]}
           onClick={onClose}
         />

@@ -50,6 +50,38 @@ This is because HTML does not support self-closing custom elements, so syntax li
 
 Self-closing custom elements are available in single-file components, string templates, and JSX, so this problem doesn't arise.
 
+### Why is an icon not shown?
+
+In development, the browser console usually tells you which icon is missing. There are three common causes:
+
+#### 1. The icon name is not registered
+
+When you import Vant on demand, icon names such as `icon="plus"` have to be registered in the entry file:
+
+```js
+import { AllIcons } from 'vant';
+
+app.use(AllIcons);
+```
+
+To bundle only the icons you use, see [Import Icons on Demand](#/en-US/icon#import-icons-on-demand).
+
+#### 2. An icon component is passed as a string
+
+An icon component has to be bound with a colon:
+
+```html
+<!-- Wrong -->
+<van-button icon="IconPlus" />
+
+<!-- Correct -->
+<van-button :icon="IconPlus" />
+```
+
+#### 3. A custom class prefix is set
+
+If you set `class-prefix` or `icon-prefix`, the icon has to be defined in the CSS of your own icon font, see [Add custom iconfont](#/en-US/icon#add-custom-iconfont). The console prints no message in this case.
+
 ### Can't trigger the click feedback on iOS?
 
 This is because iOS Safari does not trigger the `:active` pseudo-class by default. The solution is to add an empty `ontouchstart` attribute to the `body` tag:

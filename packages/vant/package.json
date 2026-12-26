@@ -17,6 +17,7 @@
     "test": "rstest run",
     "build": "vant-cli build",
     "build:site": "vant-cli build-site",
+    "check:icons": "node scripts/check-icons.mjs",
     "release": "cp ../../README.md ./ && vant-cli release --gitTag && rm ./README.md",
     "release:site": "pnpm build:site && npx gh-pages -d site-dist --add",
     "test:update": "rstest run -u",
@@ -45,6 +46,7 @@
     "components"
   ],
   "dependencies": {
+    "@vant/icons": "workspace:^",
     "@vant/popperjs": "workspace:^",
     "@vant/use": "workspace:^",
     "@vue/shared": "^3.5.47"
@@ -53,6 +55,7 @@
     "vue": "^3.0.0"
   },
   "devDependencies": {
+    "@rsbuild/core": "^2.3.8",
     "@rsbuild/plugin-vue": "2.0.1",
     "@rsbuild/plugin-vue-jsx": "2.0.1",
     "@rsbuild/plugin-babel": "2.1.0",
@@ -61,12 +64,12 @@
     "@types/node": "^24.19.4",
     "@vant/area-data": "workspace:*",
     "@vant/cli": "workspace:*",
-    "@vant/icons": "workspace:*",
     "@vue/runtime-core": "^3.5.47",
     "@vue/test-utils": "^2.6.0",
     "csstype": "^3.2.4",
     "diffable-html": "^6.0.1",
     "jsdom": "^25.0.1",
+    "rolldown": "^1.6.0",
     "typescript": "^5.9.3",
     "rstest-canvas-mock": "^0.0.6",
     "vue": "^3.5.47",

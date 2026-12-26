@@ -695,6 +695,8 @@ test('should emit clickReUpload event when props reupload true', async () => {
   const previewItem = wrapper.find<HTMLDivElement>(
     '.van-uploader__preview-image',
   );
+  // Vue ignores a bubbled event in the millisecond that the listener was added
+  await later(5);
   await trigger(previewItem, 'click');
   expect(wrapper.emitted('clickReupload')).toBeTruthy();
 

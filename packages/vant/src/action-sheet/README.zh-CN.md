@@ -222,7 +222,7 @@ export default {
 | cancel-text | 取消按钮文字 | _string_ | - |
 | description | 选项上方的描述信息 | _string_ | - |
 | closeable | 是否显示关闭图标 | _boolean_ | `true` |
-| close-icon | 关闭图标名称或图片链接，等同于 Icon 组件的 [name 属性](#/zh-CN/icon#props) | _string_ | `cross` |
+| close-icon | 关闭图标名称或图片链接，等同于 Icon 组件的 [name 属性](#/zh-CN/icon#props) | _string \| Component_ | `cross` |
 | duration | 动画时长，单位秒，设置为 0 可以禁用动画 | _number \| string_ | `0.3` |
 | z-index | 将面板的 z-index 层级设置为一个固定值 | _number \| string_ | `2000+` |
 | round | 是否显示圆角 | _boolean_ | `true` |
@@ -247,7 +247,7 @@ export default {
 | name          | 标题                     | _string_                    |
 | subname       | 二级标题                 | _string_                    |
 | color         | 选项文字颜色             | _string_                    |
-| icon `v4.8.6` | 选项图标名称或图片链接   | _string_                    |
+| icon `v4.8.6` | 选项图标名称或图片链接   | _string \| Component_       |
 | className     | 为对应列添加额外的 class | _string \| Array \| object_ |
 | loading       | 是否为加载状态           | _boolean_                   |
 | disabled      | 是否为禁用状态           | _boolean_                   |

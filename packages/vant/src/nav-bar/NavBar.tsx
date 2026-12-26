@@ -19,7 +19,9 @@ import {
 import { usePlaceholder } from '../composables/use-placeholder';
 
 // Components
+import { IconArrowLeft } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 
 const [name, bem] = createNamespace('nav-bar');
 
@@ -68,7 +70,12 @@ export default defineComponent({
       }
 
       return [
-        props.leftArrow && <Icon class={bem('arrow')} name="arrow-left" />,
+        props.leftArrow && (
+          <Icon
+            class={bem('arrow')}
+            name={withBuiltin('arrow-left', IconArrowLeft)}
+          />
+        ),
         props.leftText && <span class={bem('text')}>{props.leftText}</span>,
       ];
     };

@@ -263,7 +263,7 @@ export default {
 | swipeable | Whether to enable gestures to slide left and right | _boolean_ | `true` |
 | closeable | Whether to show close icon | _boolean_ | `true` |
 | show-header | Whether to show header | _boolean_ | `true` |
-| close-icon | Close icon name | _string_ | `cross` |
+| close-icon | Close icon name | _string \| Component_ | `cross` |
 | field-names | Custom the fields of options | _CascaderFieldNames_ | `{ text: 'text', value: 'value', children: 'children' }` |
 
 ### Data Structure of CascaderOption

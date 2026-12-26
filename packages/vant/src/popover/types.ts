@@ -1,3 +1,5 @@
+import type { IconValue } from '../utils';
+
 export type PopoverTheme = 'light' | 'dark';
 export type PopoverActionsDirection = 'horizontal' | 'vertical';
 export type PopoverTrigger = 'manual' | 'click';
@@ -17,7 +19,7 @@ export type PopoverPlacement =
 
 export type PopoverAction = {
   text: string;
-  icon?: string;
+  icon?: IconValue;
   color?: string;
   disabled?: boolean;
   className?: string;

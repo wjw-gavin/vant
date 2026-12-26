@@ -197,7 +197,7 @@ export default {
 | Attribute | Description | Type | Default |
 | --- | --- | --- | --- |
 | name | Name | _number \| string_ | `index` |
-| icon | Left Icon | _string_ | - |
+| icon | Left Icon | _string \| Component_ | - |
 | size | Title size, can be set to `large` | _string_ | - |
 | title | Title | _number \| string_ | - |
 | value | Right text | _number \| string_ | - |

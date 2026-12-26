@@ -295,7 +295,8 @@ test('should not stop propagation of native click event when canceling swipe', a
 
   triggerDrag(swipeCell, 5, 0);
 
-  await later();
+  // Vue ignores a bubbled event in the millisecond that the listener was added
+  await later(5);
 
   triggerNativeClick();
   expect(onWrapperClick).toHaveBeenCalled();

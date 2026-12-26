@@ -80,7 +80,7 @@ test('should render badge-props prop correctly', async () => {
     render() {
       return (
         <Grid>
-          <GridItem icon="foo" badge={1} badgeProps={{ color: 'blue' }} />
+          <GridItem icon="star" badge={1} badgeProps={{ color: 'blue' }} />
         </Grid>
       );
     },

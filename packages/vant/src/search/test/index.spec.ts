@@ -174,7 +174,7 @@ test('should render input name when using name prop', () => {
 test('should emit clickLeftIcon event after clicking the left icon', async () => {
   const wrapper = mount(Search, {
     props: {
-      leftIcon: 'foo',
+      leftIcon: 'star',
     },
   });
 
@@ -185,7 +185,7 @@ test('should emit clickLeftIcon event after clicking the left icon', async () =>
 test('should emit clickRightIcon event after clicking the right icon', async () => {
   const wrapper = mount(Search, {
     props: {
-      rightIcon: 'foo',
+      rightIcon: 'star',
     },
   });
 

@@ -8,16 +8,28 @@ import {
   makeArrayProp,
   createNamespace,
   HAPTICS_FEEDBACK,
+  type IconValue,
 } from '../utils';
 import { popupSharedProps, popupSharedPropKeys } from '../popup/shared';
 
 // Components
+import {
+  IconLinkO,
+  IconMiniprogramO,
+  IconPhotoO,
+  IconQq,
+  IconQr,
+  IconWechat,
+  IconWechatMoments,
+  IconWeibo,
+} from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { Popup } from '../popup';
 
 export type ShareSheetOption = {
   name: string;
-  icon: string;
+  icon: IconValue;
   className?: string;
   description?: string;
 };
@@ -94,13 +106,27 @@ export default defineComponent({
       }
     };
 
-    const renderIcon = (icon: string) => {
-      if (isImage(icon)) {
-        return <img src={icon} class={bem('image-icon')} />;
+    const renderIcon = (icon: IconValue) => {
+      const iconName = typeof icon === 'string' ? icon : '';
+
+      if (isImage(iconName)) {
+        return <img src={iconName} class={bem('image-icon')} />;
       }
       return (
-        <div class={bem('icon', [icon])}>
-          <Icon name={iconMap[icon] || icon} />
+        <div class={bem('icon', [iconName])}>
+          <Icon
+            name={withBuiltin(
+              iconMap[iconName] || icon,
+              IconLinkO,
+              IconMiniprogramO,
+              IconPhotoO,
+              IconQq,
+              IconQr,
+              IconWechat,
+              IconWechatMoments,
+              IconWeibo,
+            )}
+          />
         </div>
       );
     };

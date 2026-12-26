@@ -1,6 +1,8 @@
 import { defineComponent, type ExtractPropTypes } from 'vue';
 import { truthProp, makeStringProp, createNamespace } from '../utils';
+import { IconAddSquare, IconContact } from '@vant/icons';
 import { Cell } from '../cell';
+import { withBuiltin } from '../icon/registry';
 
 const [name, bem, t] = createNamespace('contact-card');
 
@@ -45,7 +47,11 @@ export default defineComponent({
       <Cell
         v-slots={{ title: renderContent }}
         center
-        icon={props.type === 'edit' ? 'contact' : 'add-square'}
+        icon={withBuiltin(
+          props.type === 'edit' ? 'contact' : 'add-square',
+          IconContact,
+          IconAddSquare,
+        )}
         class={bem([props.type])}
         border={false}
         isLink={props.editable}

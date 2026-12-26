@@ -241,7 +241,7 @@ test('should change selected icon when using selected-icon prop', () => {
       items: mockItems,
       activeId: 1,
       mainActiveIndex: 0,
-      selectedIcon: 'foo',
+      selectedIcon: 'star',
     },
   });
 

@@ -19,6 +19,7 @@ import { popupSharedProps } from './shared';
 import {
   isDef,
   extend,
+  makeIconProp,
   makeStringProp,
   callInterceptor,
   createNamespace,
@@ -35,7 +36,9 @@ import { useGlobalZIndex } from '../composables/use-global-z-index';
 import { useScopeId } from '../composables/use-scope-id';
 
 // Components
+import { IconCross } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { Overlay } from '../overlay';
 
 // Types
@@ -44,7 +47,7 @@ import type { PopupPosition, PopupCloseIconPosition } from './types';
 export const popupProps = extend({}, popupSharedProps, {
   round: Boolean,
   position: makeStringProp<PopupPosition>('center'),
-  closeIcon: makeStringProp('cross'),
+  closeIcon: makeIconProp('cross'),
   closeable: Boolean,
   transition: String,
   iconPrefix: String,
@@ -170,7 +173,7 @@ export default defineComponent({
           <Icon
             role="button"
             tabindex={0}
-            name={props.closeIcon}
+            name={withBuiltin(props.closeIcon, IconCross)}
             class={[
               bem('close-icon', props.closeIconPosition),
               HAPTICS_FEEDBACK,

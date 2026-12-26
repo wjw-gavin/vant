@@ -85,9 +85,9 @@ export default {
 | --- | --- | --- | --- |
 | active | 当前步骤对应的索引值 | _number \| string_ | `0` |
 | direction | 步骤条方向，可选值为 `vertical` | _string_ | `horizontal` |
-| active-icon | 当前步骤对应的底部图标，可选值见 [Icon 组件](#/zh-CN/icon) | _string_ | `checked` |
-| inactive-icon | 非当前步骤对应的底部图标，可选值见 [Icon 组件](#/zh-CN/icon) | _string_ | - |
-| finish-icon | 已完成步骤对应的底部图标，优先级高于 `inactive-icon`，可选值见 [Icon 组件](#/zh-CN/icon) | _string_ | - |
+| active-icon | 当前步骤对应的底部图标，可选值见 [Icon 组件](#/zh-CN/icon) | _string \| Component_ | `checked` |
+| inactive-icon | 非当前步骤对应的底部图标，可选值见 [Icon 组件](#/zh-CN/icon) | _string \| Component_ | - |
+| finish-icon | 已完成步骤对应的底部图标，优先级高于 `inactive-icon`，可选值见 [Icon 组件](#/zh-CN/icon) | _string \| Component_ | - |
 | active-color | 当前步骤和已完成步骤的颜色 | _string_ | `#1989fa` |
 | inactive-color | 未激活步骤的颜色 | _string_ | `#969799` |
 | icon-prefix | 图标类名前缀，等同于 Icon 组件的 [class-prefix 属性](#/zh-CN/icon#props) | _string_ | `van-icon` |

@@ -1,5 +1,11 @@
 import { defineComponent, type PropType, type ExtractPropTypes } from 'vue';
-import { extend, createNamespace, unknownProp, numericProp } from '../utils';
+import {
+  extend,
+  iconProp,
+  createNamespace,
+  unknownProp,
+  numericProp,
+} from '../utils';
 import { ACTION_BAR_KEY } from '../action-bar/ActionBar';
 
 // Composables
@@ -15,7 +21,7 @@ const [name, bem] = createNamespace('action-bar-icon');
 export const actionBarIconProps = extend({}, routeProps, {
   dot: Boolean,
   text: String,
-  icon: String,
+  icon: iconProp,
   color: String,
   badge: numericProp,
   iconClass: unknownProp,

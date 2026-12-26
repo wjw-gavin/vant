@@ -18,6 +18,8 @@ import {
   extend,
   addUnit,
   toArray,
+  iconProp,
+  makeIconProp,
   FORM_KEY,
   numericProp,
   unknownProp,
@@ -54,7 +56,9 @@ import { useId } from '../composables/use-id';
 import { useExpose } from '../composables/use-expose';
 
 // Components
+import { IconClear } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { Cell } from '../cell';
 
 // Types
@@ -79,15 +83,15 @@ const [name, bem] = createNamespace('field');
 export const fieldSharedProps = {
   id: String,
   name: String,
-  leftIcon: String,
-  rightIcon: String,
+  leftIcon: iconProp,
+  rightIcon: iconProp,
   autofocus: Boolean,
   clearable: Boolean,
   maxlength: numericProp,
   max: Number,
   min: Number,
   formatter: Function as PropType<(value: string) => string>,
-  clearIcon: makeStringProp('clear'),
+  clearIcon: makeIconProp('clear'),
   modelValue: makeNumericProp(''),
   inputAlign: String as PropType<FieldTextAlign>,
   placeholder: String,
@@ -650,7 +654,7 @@ export default defineComponent({
         {showClear.value && (
           <Icon
             ref={clearIconRef}
-            name={props.clearIcon}
+            name={withBuiltin(props.clearIcon, IconClear)}
             class={bem('clear')}
           />
         )}

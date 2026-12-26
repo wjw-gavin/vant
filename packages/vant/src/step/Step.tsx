@@ -8,7 +8,9 @@ import { STEPS_KEY } from '../steps/Steps';
 import { useParent } from '@vant/use';
 
 // Components
+import { IconChecked } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 
 const [name, bem] = createNamespace('step');
 
@@ -67,7 +69,7 @@ export default defineComponent({
         return (
           <Icon
             class={bem('icon', 'active')}
-            name={activeIcon}
+            name={withBuiltin(activeIcon, IconChecked)}
             color={activeColor}
             classPrefix={iconPrefix}
           />

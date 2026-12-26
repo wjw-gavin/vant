@@ -13,7 +13,14 @@ import {
 } from './utils';
 
 // Components
+import {
+  IconArrow,
+  IconArrowDoubleLeft,
+  IconArrowDoubleRight,
+  IconArrowLeft,
+} from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 
 // Types
 import type { CalendarSwitchMode } from './types';
@@ -106,7 +113,7 @@ export default defineComponent({
           ) : (
             <Icon
               class={{ [HAPTICS_FEEDBACK]: !monthDisabled }}
-              name={monthIconName}
+              name={withBuiltin(monthIconName, IconArrow, IconArrowLeft)}
             />
           )}
         </view>
@@ -121,7 +128,11 @@ export default defineComponent({
           ) : (
             <Icon
               class={{ [HAPTICS_FEEDBACK]: !yearDisabled }}
-              name={yearIconName}
+              name={withBuiltin(
+                yearIconName,
+                IconArrowDoubleLeft,
+                IconArrowDoubleRight,
+              )}
             />
           )}
         </view>

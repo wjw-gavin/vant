@@ -9,6 +9,7 @@ import {
 import {
   isDef,
   extend,
+  iconProp,
   truthProp,
   unknownProp,
   numericProp,
@@ -20,7 +21,14 @@ import {
 import { useRoute, routeProps } from '../composables/use-route';
 
 // Components
+import {
+  IconArrow,
+  IconArrowDown,
+  IconArrowLeft,
+  IconArrowUp,
+} from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 
 const [name, bem] = createNamespace('cell');
 
@@ -30,7 +38,7 @@ export type CellArrowDirection = 'up' | 'down' | 'left' | 'right';
 
 export const cellSharedProps = {
   tag: makeStringProp<keyof HTMLElementTagNameMap>('div'),
-  icon: String,
+  icon: iconProp,
   size: String as PropType<CellSize>,
   title: numericProp,
   value: numericProp,
@@ -140,7 +148,18 @@ export default defineComponent({
           props.arrowDirection && props.arrowDirection !== 'right'
             ? `arrow-${props.arrowDirection}`
             : 'arrow';
-        return <Icon name={name} class={bem('right-icon')} />;
+        return (
+          <Icon
+            name={withBuiltin(
+              name,
+              IconArrow,
+              IconArrowUp,
+              IconArrowDown,
+              IconArrowLeft,
+            )}
+            class={bem('right-icon')}
+          />
+        );
       }
     };
 

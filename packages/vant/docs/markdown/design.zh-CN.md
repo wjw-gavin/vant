@@ -34,7 +34,7 @@
 
 #### 在线资源
 
-Vant 的所有图标都托管在 **iconfont.cn** 上，点此查看：[Vant 图标库](https://www.iconfont.cn/collections/detail?spm=a313x.7781069.1998910419.d9df05512&cid=31945)。
+Vant 的所有图标都以 SVG 文件的形式存放在代码仓库中，点此查看：[Vant 图标库](https://github.com/vant-ui/vant/tree/main/packages/vant-icons/svg)。
 
 ### Axure 元件库
 

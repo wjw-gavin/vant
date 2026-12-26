@@ -5,14 +5,17 @@ import {
   pick,
   extend,
   truthProp,
+  makeIconProp,
   makeArrayProp,
-  makeStringProp,
   createNamespace,
   HAPTICS_FEEDBACK,
+  type IconValue,
 } from '../utils';
 
 // Components
+import { IconCross } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { Popup } from '../popup';
 import { Loading } from '../loading';
 import { popupSharedProps, popupSharedPropKeys } from '../popup/shared';
@@ -20,7 +23,7 @@ import { popupSharedProps, popupSharedPropKeys } from '../popup/shared';
 const [name, bem] = createNamespace('action-sheet');
 
 export type ActionSheetAction = {
-  icon?: string;
+  icon?: IconValue;
   name?: string;
   color?: string;
   subname?: string;
@@ -34,7 +37,7 @@ export const actionSheetProps = extend({}, popupSharedProps, {
   title: String,
   round: truthProp,
   actions: makeArrayProp<ActionSheetAction>(),
-  closeIcon: makeStringProp('cross'),
+  closeIcon: makeIconProp('cross'),
   closeable: truthProp,
   cancelText: String,
   description: String,
@@ -74,7 +77,7 @@ export default defineComponent({
             {props.title}
             {props.closeable && (
               <Icon
-                name={props.closeIcon}
+                name={withBuiltin(props.closeIcon, IconCross)}
                 class={[bem('close'), HAPTICS_FEEDBACK]}
                 onClick={onCancel}
               />

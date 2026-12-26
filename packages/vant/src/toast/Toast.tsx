@@ -13,6 +13,7 @@ import {
 import {
   pick,
   isDef,
+  iconProp,
   unknownProp,
   numericProp,
   makeStringProp,
@@ -22,7 +23,9 @@ import {
 import { lockClick } from './lock-click';
 
 // Components
+import { IconFail, IconSuccess } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { Popup } from '../popup';
 import { Loading, LoadingType } from '../loading';
 
@@ -43,7 +46,7 @@ const popupInheritProps = [
 ] as const;
 
 export const toastProps = {
-  icon: String,
+  icon: iconProp,
   show: Boolean,
   type: makeStringProp<ToastType>('text'),
   overlay: Boolean,
@@ -103,7 +106,7 @@ export default defineComponent({
       if (hasIcon) {
         return (
           <Icon
-            name={icon || type}
+            name={withBuiltin(icon || type, IconSuccess, IconFail)}
             size={iconSize}
             class={bem('icon')}
             classPrefix={iconPrefix}

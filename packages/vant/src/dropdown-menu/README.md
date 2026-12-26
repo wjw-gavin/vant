@@ -254,7 +254,7 @@ dropdownItemRef.value?.toggle();
 | text     | Text                      | _string_                      |
 | value    | Value                     | _number \| string \| boolean_ |
 | disabled | Whether to disable option | _boolean_                     |
-| icon     | Left icon                 | _string_                      |
+| icon     | Left icon                 | _string \| Component_         |
 
 ## Theming
 

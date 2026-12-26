@@ -125,7 +125,7 @@ app.use(GridItem);
 | Attribute | Description | Type | Default |
 | --- | --- | --- | --- |
 | text | Text | _string_ | - |
-| icon | Icon name or URL | _string_ | - |
+| icon | Icon name or URL | _string \| Component_ | - |
 | icon-prefix | Icon className prefix | _string_ | `van-icon` |
 | icon-color | Icon color | _string_ | - |
 | dot | Whether to show red dot | _boolean_ | `false` |

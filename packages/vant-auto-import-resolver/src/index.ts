@@ -23,6 +23,14 @@ export interface VantResolverOptions {
   ssr?: boolean;
 
   /**
+   * Whether to import `IconXxx`, such as `<IconFire />`, from `@vant/icons`.
+   * Requires `@vant/icons` >= 4.
+   *
+   * @default false
+   */
+  icons?: boolean;
+
+  /**
    * exclude components or API that do not require automatic import
    *
    * @default []
@@ -131,6 +139,14 @@ export function VantResolver(options: VantResolverOptions = {}) {
             from: `vant/${moduleType}`,
             sideEffects: getSideEffects(kebabCase(partialName), options),
           };
+      }
+
+      if (
+        options.icons &&
+        /^Icon[A-Z]/.test(name) &&
+        !options.exclude?.includes(name)
+      ) {
+        return { name, from: '@vant/icons' };
       }
     },
   };

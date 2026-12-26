@@ -199,7 +199,7 @@ export default {
 | items | Required datasets for the component | _TreeSelectItem[]_ | `[]` |
 | height | Height | _number \| string_ | `300` |
 | max | Maximum number of selected items | _number \| string_ | `Infinity` |
-| selected-icon | Selected icon | _string_ | `success` |
+| selected-icon | Selected icon | _string \| Component_ | `success` |
 
 ### Events
 

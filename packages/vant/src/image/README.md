@@ -105,8 +105,8 @@ app.use(Lazyload);
 | lazy-load | Whether to enable lazy load, should register [Lazyload](#/en-US/lazyload) component | _boolean_ | `false` |
 | show-error | Whether to show error placeholder | _boolean_ | `true` |
 | show-loading | Whether to show loading placeholder | _boolean_ | `true` |
-| error-icon | Error icon | _string_ | `photo-fail` |
-| loading-icon | Loading icon | _string_ | `photo` |
+| error-icon | Error icon | _string \| Component_ | `photo-fail` |
+| loading-icon | Loading icon | _string \| Component_ | `photo` |
 | icon-size | Icon size | _number \| string_ | `32px` |
 | icon-prefix | Icon className prefix | _string_ | `van-icon` |
 | crossorigin | same as [crossorigin](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/crossOrigin) | _string_ | - |

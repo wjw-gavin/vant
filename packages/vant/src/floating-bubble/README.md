@@ -93,7 +93,7 @@ export default {
 | v-model:offset | Control bubble position | _OffsetType_ | `Default right-bottom coordinate` |
 | axis | Drag direction, `xy` stands for free drag, `lock` stands for disable drag | _'x' \| 'y' \| 'xy' \| 'lock'_ | `y` |
 | magnetic | Direction of automatic magnetic absorption | _'x' \| 'y'_ | - |
-| icon | Bubble icon | _string_ | - |
+| icon | Bubble icon | _string \| Component_ | - |
 | gap | Minimum gap between the bubble and the window, unit `px` | _number \| { x: number, y: number }_ | `24` |
 | teleport | Specifies a target element where BackTop will be mounted | _string \| Element_ | `body` |
 

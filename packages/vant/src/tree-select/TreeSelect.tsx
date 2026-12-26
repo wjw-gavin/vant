@@ -3,15 +3,17 @@ import { defineComponent, type PropType, type ExtractPropTypes } from 'vue';
 // Utils
 import {
   addUnit,
+  makeIconProp,
   makeArrayProp,
-  makeStringProp,
   makeNumericProp,
   createNamespace,
   type Numeric,
 } from '../utils';
 
 // Components
+import { IconSuccess } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { Sidebar } from '../sidebar';
 import { SidebarItem } from '../sidebar-item';
 
@@ -36,7 +38,7 @@ export const treeSelectProps = {
   max: makeNumericProp(Infinity),
   items: makeArrayProp<TreeSelectItem>(),
   height: makeNumericProp(300),
-  selectedIcon: makeStringProp('success'),
+  selectedIcon: makeIconProp('success'),
   mainActiveIndex: makeNumericProp(0),
   activeId: {
     type: [Number, String, Array] as PropType<Numeric | Numeric[]>,
@@ -98,7 +100,10 @@ export default defineComponent({
         >
           {item.text}
           {isActiveItem(item.id) && (
-            <Icon name={props.selectedIcon} class={bem('selected')} />
+            <Icon
+              name={withBuiltin(props.selectedIcon, IconSuccess)}
+              class={bem('selected')}
+            />
           )}
         </div>
       );

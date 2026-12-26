@@ -3,15 +3,17 @@ import { defineComponent, type PropType } from 'vue';
 // Utils
 import {
   extend,
+  makeIconProp,
   createNamespace,
   makeRequiredProp,
   type Numeric,
-  makeStringProp,
 } from '../utils';
 
 // Components
 import { Tag } from '../tag';
+import { IconEdit } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 import { Cell } from '../cell';
 import { Radio } from '../radio';
 import { Checkbox } from '../checkbox';
@@ -35,7 +37,7 @@ export default defineComponent({
     switchable: Boolean,
     singleChoice: Boolean,
     defaultTagText: String,
-    rightIcon: makeStringProp('edit'),
+    rightIcon: makeIconProp('edit'),
   },
 
   emits: ['edit', 'click', 'select'],
@@ -50,7 +52,7 @@ export default defineComponent({
 
     const renderRightIcon = () => (
       <Icon
-        name={props.rightIcon}
+        name={withBuiltin(props.rightIcon, IconEdit)}
         class={bem('edit')}
         onClick={(event) => {
           event.stopPropagation();

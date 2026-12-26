@@ -148,8 +148,8 @@ export default {
 | color | Selected color | _string_ | `#ee0a24` |
 | void-color | Void color | _string_ | `#c8c9cc` |
 | disabled-color | Disabled color | _string_ | `#c8c9cc` |
-| icon | Selected icon | _string_ | `star` |
-| void-icon | Void icon | _string_ | `star-o` |
+| icon | Selected icon | _string \| Component_ | `star` |
+| void-icon | Void icon | _string \| Component_ | `star-o` |
 | icon-prefix | Icon className prefix | _string_ | `van-icon` |
 | allow-half | Whether to allow half star | _boolean_ | `false` |
 | clearable `v4.6.0` | Whether to allow clear when click again | _boolean_ | `false` |

@@ -197,6 +197,46 @@ Components({
 
 This option is deprecated. Please use the `module` option to set the module type.
 
+### icons
+
+Whether to automatically import the icon components of `@vant/icons`, such as `<IconFire />`. Only the icons you use are bundled.
+
+This option requires `@vant/auto-import-resolver` 1.4.0 or later, and `@vant/icons` 4 or later must be installed in your project.
+
+- **Type:** `boolean`
+- **Default:** `false`
+- **Example:**
+
+```ts
+Components({
+  resolvers: [
+    VantResolver({
+      icons: true,
+    }),
+  ],
+});
+```
+
+```html
+<template>
+  <IconFire size="24" />
+</template>
+```
+
+Every component whose name starts with `Icon` and another uppercase letter is imported from `@vant/icons`. If your project registers such a component globally, add its name to the `exclude` option.
+
+`unplugin-vue-components` only handles tags. To pass an icon to a prop without importing it, such as `<van-button :icon="IconPlus" />` (Vant 5 or later), also configure `unplugin-auto-import`:
+
+```ts
+import * as icons from '@vant/icons';
+
+AutoImport({
+  imports: [{ '@vant/icons': Object.keys(icons) }],
+  resolvers: [VantResolver()],
+  vueTemplate: true,
+});
+```
+
 ### exclude
 
 Set the components or APIs that do not require automatic import.

@@ -1,6 +1,45 @@
-@import '@vant/icons/src/encode-woff2.less';
-
 .van-icon {
+  position: relative;
+  display: inline-block;
+  font-size: inherit;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  // the text of the badge inherits it
+  -webkit-font-smoothing: antialiased;
+
+  // The svg replaces the glyph of an icon font. It must not add height to the
+  // line, and `line-height` or `text-align` on the root must still place it.
+  &__svg {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    max-width: none;
+    margin: -0.5em 0;
+    vertical-align: 0.375em;
+    // keep the root as the event target
+    pointer-events: none;
+
+    @supports (height: 1lh) {
+      margin: calc((1lh - 1em) / 2) 0;
+      vertical-align: top;
+    }
+  }
+
+  // Styles such as `* { color: #333 }` and `.page * { font-size: 14px }` did not
+  // reach the glyph. With the tag, these rules win over them, and `.my-page
+  // .van-icon__svg` still wins over these rules.
+  svg&__svg {
+    font-size: inherit;
+    line-height: inherit;
+
+    &,
+    * {
+      color: inherit;
+    }
+  }
+
   &__image {
     display: block;
     width: 1em;

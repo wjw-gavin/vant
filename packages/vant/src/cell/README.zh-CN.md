@@ -149,7 +149,7 @@ app.use(CellGroup);
 | value | 右侧内容 | _number \| string_ | - |
 | label | 标题下方的描述信息 | _number \| string_ | - |
 | size | 单元格大小，可选值为 `large` `normal` | _string_ | - |
-| icon | 左侧图标名称或图片链接，等同于 Icon 组件的 [name 属性](#/zh-CN/icon#props) | _string_ | - |
+| icon | 左侧图标名称或图片链接，等同于 Icon 组件的 [name 属性](#/zh-CN/icon#props) | _string \| Component_ | - |
 | icon-prefix | 图标类名前缀，等同于 Icon 组件的 [class-prefix 属性](#/zh-CN/icon#props) | _string_ | `van-icon` |
 | tag | 根节点对应的 HTML 标签名 | _string_ | `div` |
 | url | 点击后跳转的链接地址 | _string_ | - |

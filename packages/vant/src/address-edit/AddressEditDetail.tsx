@@ -4,7 +4,9 @@ import { ref, defineComponent, type PropType } from 'vue';
 import { createNamespace, numericProp } from '../utils';
 
 // Components
+import { IconLocationO } from '@vant/icons';
 import { Cell } from '../cell';
+import { withBuiltin } from '../icon/registry';
 import { Field } from '../field';
 
 // Types
@@ -51,7 +53,7 @@ export default defineComponent({
         <Cell
           clickable
           key={(express.name || '') + (express.address || '')}
-          icon="location-o"
+          icon={withBuiltin('location-o', IconLocationO)}
           title={express.name}
           label={express.address}
           class={bem('search-item')}

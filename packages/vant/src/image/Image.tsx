@@ -21,12 +21,15 @@ import {
   inBrowser,
   truthProp,
   numericProp,
-  makeStringProp,
+  makeIconProp,
   createNamespace,
+  type IconValue,
 } from '../utils';
 
 // Components
+import { IconPhoto, IconPhotoFail } from '@vant/icons';
 import { Icon } from '../icon';
+import { withBuiltin } from '../icon/registry';
 
 const [name, bem] = createNamespace('image');
 
@@ -46,10 +49,10 @@ export const imageProps = {
   lazyLoad: Boolean,
   iconSize: numericProp,
   showError: truthProp,
-  errorIcon: makeStringProp('photo-fail'),
+  errorIcon: makeIconProp('photo-fail'),
   iconPrefix: String,
   showLoading: truthProp,
-  loadingIcon: makeStringProp('photo'),
+  loadingIcon: makeIconProp('photo'),
   crossorigin: String as PropType<ImgHTMLAttributes['crossorigin']>,
   referrerpolicy: String as PropType<ImgHTMLAttributes['referrerpolicy']>,
   decoding: String as PropType<ImgHTMLAttributes['decoding']>,
@@ -115,13 +118,13 @@ export default defineComponent({
       emit('error', event);
     };
 
-    const renderIcon = (name: string, className: unknown, slot?: Slot) => {
+    const renderIcon = (name: IconValue, className: unknown, slot?: Slot) => {
       if (slot) {
         return slot();
       }
       return (
         <Icon
-          name={name}
+          name={withBuiltin(name, IconPhoto, IconPhotoFail)}
           size={props.iconSize}
           class={className}
           classPrefix={props.iconPrefix}
